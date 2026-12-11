@@ -93,7 +93,44 @@
     $('#f-msc').innerHTML = ((window.SALE && window.SALE.szablony) || []).map((x) => `<option value="szablon:${esc(x.id)}">Szablon: ${esc(x.nazwa)}</option>`).join('') + (window.SEAT_EVENTS || []).filter((s) => !s.prices).filter((s) => !s.archive)
       .map((s) => `<option value="${esc(s.id)}">${esc(s.title.pl)}</option>`).join('');
   }
+  /* ---------- wydarzenie z wpisu ---------- */
+  const WP = (window.WPISY && (window.WPISY.wpisy || window.WPISY)) || [];
+  const wpHref = (w) => w.plik || ('wpis.html?w=' + encodeURIComponent(w.s));
+  const MIES = ['stycz', 'lut', 'mar', 'kwie', 'maj', 'czerw', 'lip', 'sierp', 'wrze', 'paźdz', 'listop', 'grud'];
+  function guessWhen(txt) {
+    const pad = (n) => String(n).padStart(2, '0');
+    let date = '', m = txt.match(/\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b/);
+    if (m) date = `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+    else {
+      m = txt.toLowerCase().match(/\b(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(20\d\d)\b/);
+      const i = m ? MIES.findIndex((x) => m[2].startsWith(x)) : -1;
+      if (i >= 0) date = `${m[3]}-${pad(i + 1)}-${pad(m[1])}`;
+    }
+    const t = txt.match(/\b([01]?\d|2[0-3])[:.](\d{2})\b(?!\.\d)/);
+    return { date, time: t ? `${pad(t[1])}:${t[2]}` : '' };
+  }
+  function fillWpisy() {
+    const sel = $('#f-wpis'); if (!sel) return;
+    sel.closest('.field').hidden = !Array.isArray(WP) || !WP.length;
+    sel.innerHTML = '<option value="">– wybierz wpis –</option>' + (Array.isArray(WP) ? WP : []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d)))
+      .map((w) => `<option value="${esc(w.s)}">${esc((w.d || '').split('-').reverse().join('.'))} – ${esc((w.t && w.t.pl) || w.s)}</option>`).join('');
+    sel.value = '';
+  }
+  $('#f-wpis') && $('#f-wpis').addEventListener('change', (e) => {
+    const w = WP.find((x) => x.s === e.target.value); if (!w) return;
+    const f = $('#ev-form'), g = guessWhen([(w.t && w.t.pl) || '', (w.x && w.x.pl) || ''].join(' '));
+    f.tytul_pl.value = (w.t && w.t.pl) || ''; f.tytul_cs.value = (w.t && w.t.cs) || '';
+    f.link.value = wpHref(w);
+    if (w.img) f.plakat.value = w.img.replace(/^assets\/img\/plakaty\//, '');
+    if (g.date && !f.data.value) f.data.value = g.date;
+    if (g.time && !f.godzina.value) f.godzina.value = g.time;
+    if (!f.miejsce_pl.value) { f.miejsce_pl.value = 'Dom PZKO'; f.miejsce_cs.value = f.miejsce_cs.value || 'Dům PZKO'; }
+    status('Uzupełniono z wpisu „' + ((w.t && w.t.pl) || w.s) + '”. Sprawdź datę i godzinę.');
+    (f.data.value ? f.godzina : f.data).focus();
+  });
+
   function openForm(id) {
+    fillWpisy();
     editing = id;
     const e = data.wydarzenia.find((x) => x.id === id) || { data: '', godzina: '', tytul: {}, miejsce: {}, link: '', plakat: '', miejscowki: '' };
     const f = $('#ev-form');

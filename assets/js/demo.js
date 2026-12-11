@@ -23,8 +23,15 @@
   fill();
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:.45rem 1rem;font:600 13px/1.3 system-ui,sans-serif;'
     + 'text-align:center;background:#1d2a44;color:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.25)';
-  document.body.appendChild(bar);
-  document.body.style.paddingBottom = '2.4rem';
+  if (adm) { // w panelu pasek stoi na samej górze strony i niczego nie zasłania
+    bar.style.position = 'relative'; bar.style.boxShadow = 'none';
+    document.body.insertBefore(bar, document.body.firstChild);
+  } else {
+    document.body.appendChild(bar);
+    var pad = function () { document.body.style.paddingBottom = (bar.offsetHeight + 8) + 'px'; };
+    pad(); window.addEventListener('resize', pad);
+  }
+
   new MutationObserver(fill).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   window.addEventListener('submit', function (e) {
     var f = e.target;
