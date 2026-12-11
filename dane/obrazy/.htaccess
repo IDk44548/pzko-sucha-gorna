@@ -1,0 +1,5 @@
+Options -Indexes
+# tylko zdjęcia i PDF-y z panelu – żadnych skryptów
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh|html?|js|svg)$">
+  Require all denied
+</FilesMatch>

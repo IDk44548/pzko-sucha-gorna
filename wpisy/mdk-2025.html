@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+<meta name="robots" content="noindex,nofollow">
+<script src="assets/js/demo.js" defer></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDK 2025 – MK PZKO Sucha Górna</title>
+  <meta name="description" content="MDK 2025">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612110708">
+</head>
+<body data-page="podstrona" data-wpis="mdk-2025" data-title-key="">
+  <a class="skip" href="wpisy/mdk-2025.html#tresc" data-i18n="skip">Przejdź do treści</a>
+
+  <header class="masthead">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap masthead__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
+        <span class="brand__txt"><span class="brand__mk" data-i18n="brandTop">MK PZKO</span><span class="brand__place" data-i18n="brandPlace">Sucha Górna</span></span>
+        <span class="sr" data-i18n="home">Strona główna</span>
+      </a>
+      <div class="masthead__tools">
+          <div class="lang" role="group" aria-label="Wybór języka" data-i18n-aria="langLabel">
+          <button type="button" class="lang__btn" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+          <span class="lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="lang__btn" data-lang="cs" lang="cs" aria-pressed="false">Čeština (CS)</button>
+        </div>
+        <a class="btn btn--ghost" href="miejscowki.html" data-i18n="seatsCta">Rezerwacje na imprezy</a>
+        <a class="btn btn--cta" href="wynajem.html" data-i18n="rentCta">Wynajem lokali</a>
+        <a class="btn btn--ghost btn--costume" href="https://www.facebook.com/profile.php?id=61554535254522" data-i18n="costumes">Wypożyczalnia strojów</a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Menu główne" data-i18n-aria="navLabel">
+      <div class="wrap nav__bar">
+        <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav__burger" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
+        </button>
+        <ul class="nav__list" id="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="siderail" aria-label="Facebook i Instagram"><ul id="social-side"></ul></nav>
+
+  <main id="tresc" tabindex="-1">
+    <div id="cms"></div>
+    <noscript><div class="wrap"><p>Ta strona potrzebuje włączonego JavaScriptu.</p></div></noscript>
+  </main>
+
+  <footer class="footer" id="kontakt" aria-labelledby="h-kon">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap grid">
+      <div class="footer__brand"><img src="assets/img/logo-pzko.png" width="341" height="200" alt="PZKO"><p data-i18n="orgLong">Miejscowe Koło Polskiego Związku Kulturalno-Oświatowego w Suchej Górnej</p></div>
+      <h2 id="h-kon" class="footer__title" data-i18n="sec8">Kontakt</h2>
+      <div class="contact" id="contact"></div>
+      <ul class="social social--foot" id="social-foot" aria-label="Facebook i Instagram"></ul>
+    </div>
+  </footer>
+
+  <script>/* dane z panelu – zawsze świeże (adres zmienia się co minutę) */ (function(){var t=Math.floor(Date.now()/60000),b=document.body,q=location.search,s=b.getAttribute('data-strona'),w=b.getAttribute('data-wpis'),f=function(p){return '<script src="dane/'+p+'.js?t='+t+'"><\/script>';};if(s==='?')s=(q.match(/[?&]s=([a-z0-9-]+)/)||[])[1]||'?';if(w==='?')w=(q.match(/[?&]w=([a-z0-9-]+)/)||[])[1]||'?';if(s)b.setAttribute('data-strona',s);if(w)b.setAttribute('data-wpis',w);document.write(f('sale')+f('wydarzenia')+f('menu')+f('strony')+f('wpisy')+(s&&s!=='?'?f('strony/'+s):'')+(w&&w!=='?'?f('wpisy/'+w):''));})();</script>
+  <script src="assets/js/content.js?v=202612110708"></script>
+  <script src="assets/js/hall-data.js?v=202612110708"></script>
+  <script src="assets/js/cms.js?v=202612110708"></script>
+  <script src="assets/js/app.js?v=202612110708"></script>
+</body>
+</html>

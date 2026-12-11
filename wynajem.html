@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script src="assets/js/demo.js" defer></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wynajem Domu PZKO – MK PZKO Sucha Górna</title>
+  <meta name="description" content="Wolne terminy, cennik i regulamin wynajmu Domu PZKO w Suchej Górnej.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612110708">
+</head>
+<body data-page="wynajem" data-title-key="sec3">
+  <a class="skip" href="#tresc" data-i18n="skip">Przejdź do treści</a>
+
+  <header class="masthead">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap masthead__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
+        <span class="brand__txt"><span class="brand__mk" data-i18n="brandTop">MK PZKO</span><span class="brand__place" data-i18n="brandPlace">Sucha Górna</span></span>
+        <span class="sr" data-i18n="home">Strona główna</span>
+      </a>
+      <div class="masthead__tools">
+          <div class="lang" role="group" aria-label="Wybór języka" data-i18n-aria="langLabel">
+          <button type="button" class="lang__btn" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+          <span class="lang__sep" aria-hidden="true">|</span>
+          <button type="button" class="lang__btn" data-lang="cs" lang="cs" aria-pressed="false">Čeština (CS)</button>
+        </div>
+        <a class="btn btn--ghost" href="miejscowki.html" data-i18n="seatsCta">Rezerwacje na imprezy</a>
+        <a class="btn btn--cta" href="wynajem.html" data-i18n="rentCta">Wynajem lokali</a>
+        <a class="btn btn--ghost btn--costume" href="https://www.facebook.com/profile.php?id=61554535254522" data-i18n="costumes">Wypożyczalnia strojów</a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Menu główne" data-i18n-aria="navLabel">
+      <div class="wrap nav__bar">
+        <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav__burger" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
+        </button>
+        <ul class="nav__list" id="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="siderail" aria-label="Facebook i Instagram"><ul id="social-side"></ul></nav>
+
+  <main id="tresc" tabindex="-1">
+    <section class="band band--media" aria-labelledby="h-page">
+      <div class="wrap band__in">
+        <div class="band__txt">
+          <nav class="crumbs" aria-label="Ścieżka" data-i18n-aria="crumbs"><a href="index.html" data-i18n="home">Strona główna</a> <span aria-hidden="true">/</span> <span aria-current="page" data-i18n="sec3">Wynajem Domu PZKO</span></nav>
+          <h1 id="h-page" class="band__title" data-i18n="sec3">Wynajem Domu PZKO</h1>
+          <p class="band__lead" data-i18n="pricePerDay">Cały Dom PZKO – 7.000,- CZK / dzień</p>
+        </div>
+        <div class="band__media" aria-hidden="true"><img src="assets/img/dom-pzko.jpg" alt="" width="1200" height="800"></div>
+      </div>
+    </section>
+    <!-- 03 Wynajem -->
+    <section class="sec sec--rent" aria-labelledby="h-page" id="wynajem">
+      <div class="wrap grid">
+        <div id="rent-steps" class="steps-wrap"></div>
+
+        <div class="rent__main">
+          <aside class="notice" id="rent-warning" aria-labelledby="rent-warning-h"></aside>
+
+          <div class="cal" id="cal">
+            <div class="cal__head">
+              <h3 class="cal__title" data-i18n="rentLead">Dom PZKO – wolne terminy</h3>
+              <div class="cal__nav">
+                <button type="button" class="iconbtn" id="cal-prev"><span aria-hidden="true">←</span><span class="sr" data-i18n="prev">Poprzedni miesiąc</span></button>
+                <p class="cal__month" id="cal-month" aria-live="polite"></p>
+                <button type="button" class="iconbtn" id="cal-next"><span aria-hidden="true">→</span><span class="sr" data-i18n="next">Następny miesiąc</span></button>
+              </div>
+            </div>
+            <table class="cal__grid" role="grid" aria-labelledby="cal-month">
+              <thead><tr id="cal-dow"></tr></thead>
+              <tbody id="cal-body"></tbody>
+            </table>
+            <div class="legend" id="cal-legend"></div>
+            <p class="small" data-i18n="snapshot">Stan kalendarza z systemu rezerwacji: 18.10.2026.</p>
+          </div>
+
+          <form class="form" id="rent-form" novalidate aria-labelledby="rent-form-h">
+            <h3 class="form__title" id="rent-form-h" data-i18n="formTitle">Rezerwacja wstępna</h3>
+            <p class="small" data-i18n="required">Pola oznaczone * są obowiązkowe.</p>
+            <div class="errsum" id="rent-errors" tabindex="-1" hidden></div>
+            <fieldset class="picked">
+              <legend data-i18n="picked">Wybrane terminy</legend>
+              <ul id="rent-picked" class="picked__list"></ul>
+              <p id="rent-picked-empty" class="small" data-i18n="pickDay">Wybierz wolny dzień w kalendarzu.</p>
+            </fieldset>
+            <div class="form__row">
+              <div class="field"><label for="r-surname"><span data-i18n="fSurname">Nazwisko</span> *</label><input id="r-surname" name="surname" autocomplete="family-name" required></div>
+              <div class="field"><label for="r-name" data-i18n="fName">Imię</label><input id="r-name" name="name" autocomplete="given-name"></div>
+            </div>
+            <div class="form__row">
+              <div class="field"><label for="r-email"><span data-i18n="fEmail">Email</span> *</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="r-phone"><span data-i18n="fPhone">Telefon</span> *</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required></div>
+            </div>
+            <div class="field">
+              <label for="r-venue"><span data-i18n="fVenue">Lokal</span> *</label>
+              <select id="r-venue" name="venue" required aria-describedby="r-venue-note"><option value="whole" data-i18n="venueWhole">Cały Dom PZKO</option></select>
+              <p class="small" id="r-venue-note" data-i18n="venueNote"></p>
+            </div>
+            <div class="check"><input type="checkbox" id="r-clean" name="clean"><label for="r-clean" data-i18n="fClean"></label></div>
+            <div class="check"><input type="checkbox" id="r-before" name="before"><label for="r-before" data-i18n="fDayBefore"></label></div>
+            <div class="field"><label for="r-info" data-i18n="fInfo">Dodatkowe informacje</label><textarea id="r-info" name="info" rows="4"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="r-web">Web</label><input id="r-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="check"><input type="checkbox" id="r-consent" name="consent" required><label for="r-consent"><span data-i18n="fConsent"></span> *</label></div>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--cta" data-i18n="send">Wyślij</button>
+            </div>
+            <div class="done" id="rent-done" tabindex="-1" hidden></div>
+          </form>
+        </div>
+
+        <aside class="rent__side" aria-labelledby="price-h">
+          <div id="rent-rules"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontakt" aria-labelledby="h-kon">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap grid">
+      <div class="footer__brand"><img src="assets/img/logo-pzko.png" width="341" height="200" alt="PZKO"><p data-i18n="orgLong">Miejscowe Koło Polskiego Związku Kulturalno-Oświatowego w Suchej Górnej</p></div>
+      <h2 id="h-kon" class="footer__title" data-i18n="sec8">Kontakt</h2>
+      <div class="contact" id="contact"></div>
+      <ul class="social social--foot" id="social-foot" aria-label="Facebook i Instagram"></ul>
+    </div>
+  </footer>
+
+  <script>/* dane z panelu – zawsze świeże (adres zmienia się co minutę) */ (function(){var t=Math.floor(Date.now()/60000),b=document.body,q=location.search,s=b.getAttribute('data-strona'),w=b.getAttribute('data-wpis'),f=function(p){return '<script src="dane/'+p+'.js?t='+t+'"><\/script>';};if(s==='?')s=(q.match(/[?&]s=([a-z0-9-]+)/)||[])[1]||'?';if(w==='?')w=(q.match(/[?&]w=([a-z0-9-]+)/)||[])[1]||'?';if(s)b.setAttribute('data-strona',s);if(w)b.setAttribute('data-wpis',w);document.write(f('sale')+f('wydarzenia')+f('menu')+f('strony')+f('wpisy')+(s&&s!=='?'?f('strony/'+s):'')+(w&&w!=='?'?f('wpisy/'+w):''));})();</script>
+  <script src="assets/js/content.js?v=202612110708"></script>
+  <script src="assets/js/cms.js?v=202612110708"></script>
+  <script src="assets/js/app.js?v=202612110708"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script src="assets/js/demo.js" defer></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Projektant sali – Panel MK PZKO Sucha Górna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612110708">
+</head>
+<body class="admin">
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="masthead">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap masthead__bar">
+      <a class="brand" href="admin.html">
+        <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
+        <span class="brand__txt"><span class="brand__mk">Panel</span><span class="brand__place">Projektant sali</span></span>
+        <span class="sr">– wróć do panelu wydarzeń</span>
+      </a>
+      <div class="masthead__tools">
+        <a class="btn btn--ghost" href="admin.html">← Wydarzenia i baner</a>
+        <a class="btn btn--ghost" href="admin-strony.html">Strony i wpisy</a>
+        <button type="button" class="btn btn--cta" id="sd-download" data-lock>Pobierz plik sale.js</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="tresc" tabindex="-1">
+    <section class="band"><div class="wrap"><h1 class="band__title">Projektant sali</h1></div></section>
+
+    <div class="wrap sd">
+      <aside class="sd__side" aria-label="Szablony i narzędzia">
+        <div class="adm__panel sd__box">
+          <h2 class="h3">Szablon</h2>
+          <div class="field"><label for="sd-tpl">Wybierz szablon</label><select id="sd-tpl"></select></div>
+          <div class="field"><label for="sd-name">Nazwa szablonu *</label><input id="sd-name"></div>
+          <div class="form__row">
+            <div class="field"><label for="sd-cols">Kolumny</label><input id="sd-cols" type="number" min="8" max="40" inputmode="numeric"></div>
+            <div class="field"><label for="sd-rows">Rzędy</label><input id="sd-rows" type="number" min="8" max="60" inputmode="numeric"></div>
+          </div>
+          <div class="sd__btns">
+            <button type="button" class="btn btn--ghost" id="sd-new">Nowy pusty</button>
+            <button type="button" class="btn btn--ghost" id="sd-dup">Duplikuj</button>
+            <button type="button" class="btn btn--ghost" id="sd-del">Usuń szablon</button>
+          </div>
+          <div class="sd__btns">
+            <label class="btn btn--ghost" for="sd-import" data-lock>Wczytaj sale.js</label>
+            <input type="file" id="sd-import" accept=".js,.json" class="sr">
+            <button type="button" class="btn btn--ghost" id="sd-reset" data-lock>Odrzuć szkic</button>
+          </div>
+          <p class="adm__status" id="sd-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="adm__panel sd__box">
+          <h2 class="h3">Narzędzie</h2>
+          <fieldset class="sd__tools" id="sd-tools">
+            <legend class="sr">Narzędzie</legend>
+            <label><input type="radio" name="tool" value="table" checked> <span>Wstaw stół</span></label>
+            <label><input type="radio" name="tool" value="seat"> <span>Miejsce</span></label>
+            <label><input type="radio" name="tool" value="staff"> <span>Miejsce służbowe</span></label>
+            <label><input type="radio" name="tool" value="select"> <span>Zaznacz / przesuń stół</span></label>
+            <label><input type="radio" name="tool" value="erase"> <span>Gumka</span></label>
+            <label><input type="radio" name="tool" value="Scena"> <span>Scena</span></label>
+            <label><input type="radio" name="tool" value="Bar na sali"> <span>Bar</span></label>
+            <label><input type="radio" name="tool" value="Ściana"> <span>Ściana</span></label>
+            <label><input type="radio" name="tool" value="Balkon"> <span>Balkon</span></label>
+            <label><input type="radio" name="tool" value=""> <span>Strefa wyłączona</span></label>
+          </fieldset>
+          <div class="sd__opts" data-tool="table">
+            <div class="form__row">
+              <div class="field"><label for="sd-per">Miejsc w rzędzie</label><input id="sd-per" type="number" min="1" max="20" value="5" inputmode="numeric"></div>
+              <div class="field"><label for="sd-tr">Rzędy przy stole</label><select id="sd-tr"><option value="2">2 (z obu stron)</option><option value="1">1</option></select></div>
+            </div>
+            <p class="small">Kliknij na planie lewy górny róg stołu.</p>
+          </div>
+          <div class="sd__opts" data-tool="seat staff">
+            <div class="field"><label for="sd-table">Numer stołu</label><input id="sd-table" type="number" min="1" max="200" value="1" inputmode="numeric"></div>
+            <p class="small">Klikaj albo przeciągaj po planie. Miejsca numerują się same (od lewej, rzędami).</p>
+          </div>
+          <div class="sd__opts" data-tool="Scena Bar na sali Ściana Balkon">
+            <p class="small">Przeciągnij prostokąt na planie (albo kliknij dwa rogi).</p>
+          </div>
+          <div class="sd__opts" data-tool="select">
+            <p class="small">Kliknij stół. Przesuwaj strzałkami poniżej (albo klawiszami strzałek, gdy plan jest aktywny).</p>
+            <div class="sd__move" role="group" aria-label="Przesuń zaznaczony stół">
+              <button type="button" class="iconbtn" data-move="0,-1" aria-label="W górę">↑</button>
+              <button type="button" class="iconbtn" data-move="-1,0" aria-label="W lewo">←</button>
+              <button type="button" class="iconbtn" data-move="1,0" aria-label="W prawo">→</button>
+              <button type="button" class="iconbtn" data-move="0,1" aria-label="W dół">↓</button>
+            </div>
+            <div class="field"><label for="sd-renum">Zmień numer stołu</label><input id="sd-renum" type="number" min="1" max="200" inputmode="numeric"></div>
+            <button type="button" class="btn btn--ghost" id="sd-deltable">Usuń zaznaczony stół</button>
+          </div>
+        </div>
+
+        <div class="adm__panel sd__box">
+          <h2 class="h3">Podsumowanie</h2>
+          <p id="sd-stats" aria-live="polite"></p>
+          <ol class="steps">
+            <li>Ułóż salę i nadaj nazwę szablonowi.</li>
+            <li>„Pobierz plik sale.js” i wgraj go na serwer do <code>dane/</code>.</li>
+            <li>W panelu wydarzeń przy imprezie wybierz „Miejscówki” i ten szablon.</li>
+          </ol>
+        </div>
+      </aside>
+
+      <section class="adm__panel sd__canvas" aria-labelledby="sd-plan-h">
+        <h2 class="h3" id="sd-plan-h">Plan sali</h2>
+        <p class="small" id="sd-help">Plan: kliknij lub przeciągnij myszą. Z klawiatury: strzałki przesuwają kursor, Enter lub spacja używa narzędzia.</p>
+        <div class="sd__grid" id="sd-grid" tabindex="0" role="application" aria-describedby="sd-help" aria-label="Plan sali – edytor"></div>
+        <p class="small" id="sd-cursor" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>(function(){var t=Date.now();document.write('<script src="dane/sale.js?t='+t+'"><\/script><script src="dane/wydarzenia.js?t='+t+'"><\/script>');})();</script>
+  <script src="assets/js/publikuj.js?v=202612110708"></script>
+  <script src="assets/js/sala.js?v=202612110708"></script>
+</body>
+</html>

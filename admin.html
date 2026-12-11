@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script src="assets/js/demo.js" defer></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel – wydarzenia i baner – MK PZKO Sucha Górna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612110708">
+</head>
+<body class="admin">
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="masthead">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap masthead__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
+        <span class="brand__txt"><span class="brand__mk">Panel</span><span class="brand__place">MK PZKO Sucha Górna</span></span>
+        <span class="sr">– wróć na stronę główną</span>
+      </a>
+      <div class="masthead__tools">
+        <a class="btn btn--ghost" href="admin-sala.html">Projektant sali</a>
+        <a class="btn btn--ghost" href="index.html?podglad=1" id="adm-preview">Podgląd strony głównej</a>
+        <a class="btn btn--ghost" href="admin-strony.html">Strony i wpisy</a>
+        <button type="button" class="btn btn--cta" id="adm-download" data-lock>Pobierz plik wydarzenia.js</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="tresc" tabindex="-1">
+    <section class="band">
+      <div class="wrap">
+        <h1 class="band__title">Wydarzenia i baner</h1>
+      </div>
+    </section>
+
+    <div class="wrap adm">
+      <aside class="adm__help" aria-labelledby="help-h">
+        <h2 id="help-h" class="h3">Jak to działa</h2>
+        <ol class="steps">
+          <li><b>Zaloguj się</b> loginem i hasłem, potem wpisz kod z e-maila.</li>
+          <li><b>Zmień</b> wydarzenia albo baner poniżej. Zmiany zapisują się w tej przeglądarce jako szkic.</li>
+          <li><b>Kliknij „Opublikuj na stronie”</b> – zmiany od razu zobaczą wszyscy.</li>
+        </ol>
+        <p class="small" data-lock>Nowy plakat: wgraj obrazek do folderu <code>assets/img/plakaty/</code> i wpisz jego nazwę w polu „Plakat”.</p>
+        <div class="adm__file">
+          <label class="btn btn--ghost" for="adm-import">Wczytaj plik wydarzenia.js</label>
+          <input type="file" id="adm-import" accept=".js,.json,text/javascript,application/json" class="sr">
+          <button type="button" class="btn btn--ghost" id="adm-reset">Odrzuć szkic</button>
+        </div>
+        <p class="adm__status" id="adm-status" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="adm__panel" aria-labelledby="ban-h">
+        <h2 id="ban-h" class="h3">Baner na stronie głównej</h2>
+        <fieldset class="adm__radios">
+          <legend>Co pokazuje baner?</legend>
+          <div class="check"><input type="radio" name="tryb" id="tryb-auto" value="auto"><label for="tryb-auto"><b>Automatycznie</b> – najbliższe nadchodzące wydarzenie</label></div>
+          <div class="check"><input type="radio" name="tryb" id="tryb-pin" value="przypiete"><label for="tryb-pin"><b>Wybrane wydarzenie</b> (przypięte)</label></div>
+        </fieldset>
+        <div class="field" id="pin-field">
+          <label for="pin-select">Przypięte wydarzenie</label>
+          <select id="pin-select"></select>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="note-pl">Dopisek na banerze (PL, opcjonalnie)</label><textarea id="note-pl" rows="2"></textarea></div>
+          <div class="field"><label for="note-cs">Dopisek na banerze (CS, opcjonalnie)</label><textarea id="note-cs" rows="2"></textarea></div>
+        </div>
+        <h3 class="adm__sub">Podgląd banera</h3>
+        <div class="adm__preview" id="ban-preview"></div>
+      </section>
+
+      <section class="adm__panel" aria-labelledby="ev-h">
+        <div class="sec__row">
+          <h2 id="ev-h" class="h3">Wydarzenia</h2>
+          <button type="button" class="btn btn--cta" id="ev-add">+ Dodaj wydarzenie</button>
+        </div>
+        <ul class="adm__list" id="ev-list"></ul>
+      </section>
+
+      <section class="adm__panel" id="ev-form-wrap" aria-labelledby="form-h" hidden>
+        <h2 id="form-h" class="h3">Wydarzenie</h2>
+        <form id="ev-form" novalidate>
+          <p class="small">Pola oznaczone * są obowiązkowe.</p>
+          <div class="errsum" id="ev-errors" tabindex="-1" hidden></div>
+          <div class="form__row">
+            <div class="field"><label for="f-data">Data *</label><input type="date" id="f-data" name="data" required></div>
+            <div class="field"><label for="f-godzina">Godzina *</label><input type="time" id="f-godzina" name="godzina" required></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="f-tytul-pl">Nazwa (PL) *</label><input id="f-tytul-pl" name="tytul_pl" required></div>
+            <div class="field"><label for="f-tytul-cs">Nazwa (CS)</label><input id="f-tytul-cs" name="tytul_cs" lang="cs"></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="f-miejsce-pl">Miejsce (PL) *</label><input id="f-miejsce-pl" name="miejsce_pl" required list="miejsca"></div>
+            <div class="field"><label for="f-miejsce-cs">Miejsce (CS)</label><input id="f-miejsce-cs" name="miejsce_cs" lang="cs"></div>
+          </div>
+          <datalist id="miejsca"><option value="Dom PZKO"><option value="Dom Robotniczy"><option value="Dom PZKO + DR (Dom Robotniczy)"></datalist>
+          <div class="field"><label for="f-link">Link do szczegółów (np. wpis na Facebooku)</label><input type="url" id="f-link" name="link" placeholder="https://"></div>
+          <div class="field"><label for="f-plakat">Plakat (nazwa pliku w assets/img/plakaty/)</label><input id="f-plakat" name="plakat" list="plakaty"><datalist id="plakaty"></datalist></div>
+
+          <fieldset class="adm__zapisy">
+            <legend>Zapisy na imprezę</legend>
+            <div class="check"><input type="radio" name="typ" id="z-brak" value=""><label for="z-brak"><b>Brak</b> – tylko informacja o imprezie</label></div>
+            <div class="check"><input type="radio" name="typ" id="z-msc" value="miejscowki"><label for="z-msc"><b>Miejscówki</b> – wybór miejsc na planie sali</label></div>
+            <div class="check"><input type="radio" name="typ" id="z-osoby" value="osoby"><label for="z-osoby"><b>Zgłoszenie osób</b> – formularz: imię i nazwisko, liczba osób</label></div>
+            <div class="check"><input type="radio" name="typ" id="z-druzyny" value="druzyny"><label for="z-druzyny"><b>Zgłoszenie drużyn</b> – formularz: nazwa drużyny, kapitan, skład</label></div>
+            <div class="check"><input type="radio" name="typ" id="z-link" value="link"><label for="z-link"><b>Zewnętrzny formularz</b> – np. Google Forms</label></div>
+
+            <div class="adm__opts" data-for="miejscowki">
+              <div class="field"><label for="f-msc">Plan sali</label><select id="f-msc" name="miejscowki"></select>
+                <p class="small">Nowy układ sali zrobisz w <a href="admin-sala.html">projektancie sali</a>.</p></div>
+              <div class="form__row" data-tplonly>
+                <div class="field"><label for="f-cena">Cena miejscówki (Kč)</label><input type="number" id="f-cena" name="cena" min="0" inputmode="numeric" placeholder="300"></div>
+                <div class="field"><label for="f-kolacja">Cena kolacji (Kč, puste = bez kolacji)</label><input type="number" id="f-kolacja" name="kolacja" min="0" inputmode="numeric"></div>
+              </div>
+              <div class="form__row" data-tplonly>
+                <div class="field"><label for="f-kolacjado">Kolacja do (data, opcjonalnie)</label><input type="date" id="f-kolacjado" name="kolacjaDo"></div>
+                <div class="field"><label for="f-memail">E-mail na zamówienia</label><input type="email" id="f-memail" name="memail" placeholder="miejscowki@pzkosuchagorna.cz"></div>
+              </div>
+              <div class="form__row" data-tplonly>
+                <div class="field"><label for="f-mopis-pl">Informacja (PL)</label><textarea id="f-mopis-pl" name="mopis_pl" rows="2"></textarea></div>
+                <div class="field"><label for="f-mopis-cs">Informacja (CS)</label><textarea id="f-mopis-cs" name="mopis_cs" rows="2" lang="cs"></textarea></div>
+              </div>
+            </div>
+            <div class="adm__opts" data-for="druzyny">
+              <div class="form__row">
+                <div class="field"><label for="f-min">Najmniej osób w drużynie</label><input type="number" id="f-min" name="min" min="1" inputmode="numeric"></div>
+                <div class="field"><label for="f-max">Najwięcej osób w drużynie</label><input type="number" id="f-max" name="max" min="1" inputmode="numeric"></div>
+              </div>
+            </div>
+            <div class="adm__opts" data-for="osoby">
+              <div class="field"><label for="f-maxosob">Najwięcej osób w jednym zgłoszeniu</label><input type="number" id="f-maxosob" name="maxOsob" min="1" inputmode="numeric" placeholder="10"></div>
+            </div>
+            <div class="adm__opts" data-for="link">
+              <div class="field"><label for="f-zlink">Adres formularza *</label><input type="url" id="f-zlink" name="zlink" placeholder="https://forms.gle/…"></div>
+            </div>
+            <div class="adm__opts" data-for="osoby druzyny link">
+              <div class="form__row">
+                <div class="field"><label for="f-termin">Zgłoszenia do (opcjonalnie)</label><input type="date" id="f-termin" name="termin"></div>
+                <div class="field" data-hide-for="link"><label for="f-zemail">E-mail, na który przychodzą zgłoszenia</label><input type="email" id="f-zemail" name="zemail" placeholder="info@pzkosuchagorna.cz"></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label for="f-opis-pl">Informacja dla uczestników (PL)</label><textarea id="f-opis-pl" name="opis_pl" rows="2"></textarea></div>
+                <div class="field"><label for="f-opis-cs">Informacja dla uczestników (CS)</label><textarea id="f-opis-cs" name="opis_cs" rows="2" lang="cs"></textarea></div>
+              </div>
+            </div>
+          </fieldset>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--cta">Zapisz wydarzenie</button>
+            <button type="button" class="btn btn--ghost" id="ev-cancel">Anuluj</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>(function(){var t=Date.now();document.write('<script src="dane/sale.js?t='+t+'"><\/script><script src="dane/wydarzenia.js?t='+t+'"><\/script>');})();</script>
+  <script src="assets/js/content.js?v=202612110708"></script>
+  <script src="assets/js/publikuj.js?v=202612110708"></script>
+  <script src="assets/js/admin.js?v=202612110708"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Dane zmieniane z panelu – przeglądarka ma zawsze sprawdzać nową wersję
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script src="assets/js/demo.js" defer></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel – strony, menu i wpisy – MK PZKO Sucha Górna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612110708">
+</head>
+<body class="admin">
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="masthead">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="wrap masthead__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
+        <span class="brand__txt"><span class="brand__mk">Panel</span><span class="brand__place">MK PZKO Sucha Górna</span></span>
+        <span class="sr">– wróć na stronę główną</span>
+      </a>
+      <div class="masthead__tools">
+        <a class="btn btn--ghost" href="admin.html">Wydarzenia i baner</a>
+        <a class="btn btn--ghost" href="admin-sala.html">Projektant sali</a>
+        <a class="btn btn--cta" href="index.html" target="_blank" rel="noopener">Zobacz stronę</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="tresc" tabindex="-1">
+    <section class="band">
+      <div class="wrap">
+        <h1 class="band__title">Strony, menu i wpisy</h1>
+      </div>
+    </section>
+
+    <div class="wrap adm">
+      <aside class="adm__help" aria-labelledby="help-h">
+        <h2 id="help-h" class="h3">Jak to działa</h2>
+        <ol class="steps">
+          <li><b>Zaloguj się</b> loginem i hasłem, potem wpisz kod z e-maila.</li>
+          <li><b>Wybierz</b> stronę, wpis albo menu i zmień, co chcesz. Zdjęcia wgrywasz prosto z komputera albo telefonu.</li>
+          <li><b>Kliknij „Zapisz i opublikuj”</b> – zmiany od razu zobaczą wszyscy.</li>
+        </ol>
+        <fieldset class="adm__radios adm__lang" data-lock>
+          <legend>Edytujesz wersję</legend>
+          <div class="check"><input type="radio" name="ed-lang" id="ed-pl" value="pl" checked><label for="ed-pl"><b>Polską</b> (PL)</label></div>
+          <div class="check"><input type="radio" name="ed-lang" id="ed-cs" value="cs"><label for="ed-cs"><b>Czeską</b> (CS)</label></div>
+          <p class="small">Puste pole czeskie = na stronie pokaże się tekst polski.</p>
+        </fieldset>
+        <p class="adm__status" id="ed-status" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="adm__panel" aria-label="Edycja">
+        <div class="ed-tabs" role="tablist" aria-label="Co edytujesz">
+          <button type="button" role="tab" class="ed-tab" id="tab-strony" aria-controls="ed" data-tab="strony">Strony</button>
+          <button type="button" role="tab" class="ed-tab" id="tab-menu" aria-controls="ed" data-tab="menu">Menu i kluby</button>
+          <button type="button" role="tab" class="ed-tab" id="tab-wpisy" aria-controls="ed" data-tab="wpisy">Wpisy (aktualności)</button>
+        </div>
+        <div id="ed" class="ed" role="tabpanel" tabindex="-1"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>(function(){var t=Date.now(),f=function(p){return '<script src="dane/'+p+'.js?t='+t+'"><\/script>';};document.write(f('menu')+f('strony')+f('wpisy'));})();</script>
+  <script src="assets/js/cms.js?v=202612110708"></script>
+  <script src="assets/js/publikuj.js?v=202612110708"></script>
+  <script src="assets/js/admin-strony.js?v=202612110708"></script>
+</body>
+</html>
