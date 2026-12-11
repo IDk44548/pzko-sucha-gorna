@@ -183,7 +183,7 @@
     const ev = list[state.heroIdx];
     const d = parseIso(ev.date);
     const se = ev.seats && seatEv(ev.seats);
-    const poster = ev.poster ? 'assets/img/plakaty/' + ev.poster : posterFor(ev.link);
+    const poster = ev.poster ? (ev.poster.includes('/') ? ev.poster : 'assets/img/plakaty/' + ev.poster) : posterFor(ev.link);
     const note = state.heroIdx === 0 ? L(window.BANNER.dopisek || {}) : '';
     const actions = [eventAction(ev, 'btn btn--cta')];
     if ((ev.signup || se) && ev.link) actions.push(`<a class="btn btn--ghost" href="${esc(ev.link)}">${esc(t.details)}<span class="sr"> – ${esc(L(ev.title))}</span></a>`);
@@ -257,7 +257,7 @@
     $('#events-all').innerHTML = list.length ? `<ol class="agenda">${list.map((ev) => {
       const d = parseIso(ev.date);
       const open = eventOpen(ev);
-      const poster = ev.poster ? 'assets/img/plakaty/' + ev.poster : posterFor(ev.link);
+      const poster = ev.poster ? (ev.poster.includes('/') ? ev.poster : 'assets/img/plakaty/' + ev.poster) : posterFor(ev.link);
       const act = [eventAction(ev, open ? 'btn btn--cta' : 'btn btn--ghost'), (ev.signup || ev.seats) && ev.link ? `<a class="more" href="${esc(ev.link)}">${esc(t.details)}<span class="sr"> – ${esc(L(ev.title))}</span></a>` : ''].join('');
       return `<li class="ag${open ? ' ag--hot' : ''}">
         <p class="ag__date" aria-hidden="true"><span class="ag__d">${d.getDate()}</span><span class="ag__m">${esc(monthShort(d))} ${d.getFullYear()}</span></p>

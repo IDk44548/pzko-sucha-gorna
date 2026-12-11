@@ -1408,3 +1408,4 @@ html.lb-open { overflow: hidden; }
   .admtabs__t { font-size: .8125rem; }
   .admtabs__s { display: none; }
 }
+.ed-ev { margin-top: 14px; border-color: var(--red); }

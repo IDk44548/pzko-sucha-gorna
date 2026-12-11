@@ -254,8 +254,10 @@
       </div>
       <div class="ed-more">
         ${isPage && !c.nowy ? `<span class="ed-inline"><label for="ed-menu-g">Dodaj tę stronę do menu:</label><select id="ed-menu-g" class="ed-sel">${menu.map((g, i) => `<option value="${i}">${esc(g.label.pl)}</option>`).join('')}</select>${btn('Dodaj do menu', 'add-to-menu')}</span>` : ''}
+        ${!isPage && !c.nowy ? btn('📅 Zrób wydarzenie z tego wpisu', 'ev-form') : ''}
         ${c.nowy ? '' : btn(isPage ? 'Usuń stronę' : 'Usuń wpis', 'delete', {}, 'btn btn--ghost ed-danger')}
-      </div>`;
+      </div>
+      <div id="ed-ev"></div>`;
     if (focusSel) { const el = ed.querySelector(focusSel); if (el) el.focus(); }
   }
 
@@ -381,6 +383,74 @@
     } catch (err) { status('Nie zapisano: ' + err.message); b.disabled = false; }
   }
 
+  /* ---------- wydarzenie z wpisu (kalendarz i baner na stronie głównej) ---------- */
+  const MIES = ['stycz', 'lut', 'mar', 'kwie', 'maj', 'czerw', 'lip', 'sierp', 'wrze', 'paźdz', 'listop', 'grud'];
+  function guessWhen(d) {
+    const txt = [d.tytul.pl, ...(d.sekcje || []).map((x) => (x.typ === 'tekst' && x.html ? strip(x.html.pl) : ''))].join(' ');
+    const pad = (n) => String(n).padStart(2, '0');
+    let date = '';
+    let m = txt.match(/\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b/);
+    if (m) date = `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+    else {
+      m = txt.toLowerCase().match(/\b(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(20\d\d)\b/);
+      const i = m ? MIES.findIndex((x) => m[2].startsWith(x) || (x === 'maj' && m[2].startsWith('maja'))) : -1;
+      if (i >= 0) date = `${m[3]}-${pad(i + 1)}-${pad(m[1])}`;
+    }
+    const t = txt.match(/\b(?:godz\.?\s*|o\s+godz(?:inie)?\.?\s*)?([01]?\d|2[0-3])[:.](\d{2})\b(?!\.\d)/);
+    return { date, time: t ? `${+t[1]}:${t[2]}` : '' };
+  }
+  const posterOfImg = (img) => (img ? img.replace(/^assets\/img\/plakaty\//, '') : '');
+  function evForm() {
+    const c = st.cur, d = c.data, g = guessWhen(d), img = postMeta(d).img;
+    const wyd = (window.WYDARZENIA && window.WYDARZENIA.wydarzenia) || [];
+    const href = CMS.postHref({ s: c.slug, plik: d.plik });
+    const old = wyd.find((w) => w.link === href) || wyd.find((w) => w.link && w.link.replace(/\/+$/, '').endsWith('/' + c.slug));
+    const v = old ? { date: old.data, time: old.godzina, pl: old.miejsce.pl, cs: old.miejsce.cs } : { date: g.date, time: g.time, pl: 'Dom PZKO', cs: 'Dům PZKO' };
+    $('#ed-ev').innerHTML = `<div class="ed-box ed-ev">
+      <h3 class="h4">${old ? 'To wydarzenie już jest w kalendarzu – możesz je poprawić' : 'Nowe wydarzenie z tego wpisu'}</h3>
+      <p class="small">Tytuł, link do wpisu i plakat weźmiemy z wpisu. Wydarzenie pojawi się w Kalendarium i (gdy jest najbliższe) na banerze strony głównej.${g.date && !old ? ' Datę i godzinę odczytałem z treści – sprawdź je.' : ''}</p>
+      <div class="form__row">
+        <div class="field"><label for="ev-d">Data</label><input id="ev-d" type="date" value="${esc(v.date)}" required></div>
+        <div class="field"><label for="ev-t">Godzina</label><input id="ev-t" placeholder="np. 17:00" value="${esc(v.time)}"></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="ev-p">Miejsce (PL)</label><input id="ev-p" value="${esc(v.pl)}" required></div>
+        <div class="field"><label for="ev-pc">Miejsce (CS)</label><input id="ev-pc" value="${esc(v.cs || '')}"></div>
+      </div>
+      ${img ? `<div class="check"><input type="checkbox" id="ev-img" checked><label for="ev-img">Użyj zdjęcia z wpisu jako plakatu</label></div>` : '<p class="small">Wpis nie ma zdjęcia – wydarzenie będzie bez plakatu.</p>'}
+      <div class="pub__row">${btn(old ? 'Zapisz zmiany w kalendarzu' : 'Dodaj do kalendarza', 'ev-save', { id: old ? old.id : '' }, 'btn btn--cta')}${btn('Anuluj', 'ev-cancel')}</div>
+    </div>`;
+    $('#ev-d').focus();
+  }
+  async function evSave() {
+    const c = st.cur, d = c.data;
+    const date = $('#ev-d').value, time = $('#ev-t').value.trim().replace(/^0(\d)[:.]/, '$1:').replace('.', ':'), pl = $('#ev-p').value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { status('Podaj datę wydarzenia.'); $('#ev-d').focus(); return; }
+    if (time && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(time)) { status('Godzina w formacie np. 17:00.'); $('#ev-t').focus(); return; }
+    if (!pl) { status('Podaj miejsce.'); $('#ev-p').focus(); return; }
+    const all = clone(window.WYDARZENIA || { baner: { tryb: 'auto' }, wydarzenia: [] });
+    all.wydarzenia = all.wydarzenia || [];
+    const editId = ed.querySelector('[data-act="ev-save"]').dataset.id;
+    const prev = all.wydarzenia.find((w) => w.id === editId) || {};
+    let id = editId || `${slugify(d.tytul.pl) || 'wydarzenie'}-${date.slice(0, 4)}`.slice(0, 80);
+    if (!editId) while (all.wydarzenia.some((w) => w.id === id)) id += '-x';
+    const img = $('#ev-img') && $('#ev-img').checked ? posterOfImg(postMeta(d).img) : (prev.plakat || '');
+    const item = Object.assign({}, prev, {
+      id, data: date, godzina: time,
+      tytul: { pl: d.tytul.pl.trim(), cs: (d.tytul.cs || '').trim() || d.tytul.pl.trim() },
+      miejsce: { pl, cs: $('#ev-pc').value.trim() || pl },
+      link: CMS.postHref({ s: c.slug, plik: d.plik }), plakat: img, miejscowki: prev.miejscowki || '',
+    });
+    all.wydarzenia = all.wydarzenia.filter((w) => w.id !== id).concat(item).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const b = ed.querySelector('[data-act="ev-save"]'); b.disabled = true; status('Zapisuję wydarzenie…');
+    try {
+      await api('zapisz', { plik: 'wydarzenia', dane: all });
+      window.WYDARZENIA = all;
+      $('#ed-ev').innerHTML = `<p class="note">Dodano do kalendarza: <b>${esc(item.tytul.pl)}</b>, ${esc(date.split('-').reverse().join('.'))}${time ? ', godz. ' + esc(time) : ''}. Szczegóły (np. miejscówki, zapisy) ustawisz w zakładce <a href="admin.html">Wydarzenia i baner</a>.</p>`;
+      status('Wydarzenie zapisane.');
+    } catch (err) { status('Nie zapisano wydarzenia: ' + err.message); b.disabled = false; }
+  }
+
   /* ---------- zdarzenia ---------- */
   ed.addEventListener('input', (e) => {
     const el = e.target;
@@ -474,6 +544,9 @@
         } catch (err) { status('Nie usunięto: ' + err.message); }
         break;
       }
+      case 'ev-form': evForm(); break;
+      case 'ev-cancel': $('#ed-ev').innerHTML = ''; break;
+      case 'ev-save': await evSave(); break;
       case 'add-to-menu': {
         const g = menu[+$('#ed-menu-g').value]; if (!g) return;
         const href = CMS.pageHref({ slug: st.cur.slug, plik: d.plik });

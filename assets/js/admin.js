@@ -8,7 +8,8 @@
   try { const sd = JSON.parse(localStorage.getItem('pzko-sale-szkic') || 'null'); if (sd && Array.isArray(sd.szablony)) window.SALE = sd; } catch (e) { /* brak pamięci */ }
   const store = {
     get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
-    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    // szkic pamięta, z jakiej wersji serwera powstał (_baza = lista id), żeby nie gubić wydarzeń dodanych gdzie indziej (np. z wpisu)
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, v, { _baza: ((window.WYDARZENIA || {}).wydarzenia || []).map((e) => e.id) }))); return true; } catch (e) { return false; } },
     del() { try { localStorage.removeItem(KEY); } catch (e) { /* nic */ } },
   };
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -18,6 +19,16 @@
 
   let original = clone(window.WYDARZENIA || { baner: { tryb: 'auto', przypiete: '', dopisek: { pl: '', cs: '' } }, wydarzenia: [] });
   let data = store.get() || clone(original);
+  if (data._baza) { // wydarzenia dodane na serwerze po utworzeniu szkicu dokładamy do szkicu
+    const known = new Set(data._baza), have = new Set(data.wydarzenia.map((e) => e.id));
+    original.wydarzenia.forEach((e) => { if (!known.has(e.id) && !have.has(e.id)) data.wydarzenia.push(clone(e)); });
+    data.wydarzenia.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  } else if (store.get()) { // stary szkic bez _baza: dołóż brakujące wydarzenia z serwera
+    const have = new Set(data.wydarzenia.map((e) => e.id));
+    original.wydarzenia.forEach((e) => { if (!have.has(e.id)) data.wydarzenia.push(clone(e)); });
+    data.wydarzenia.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  }
+  delete data._baza;
   data.baner = Object.assign({ tryb: 'auto', przypiete: '', dopisek: { pl: '', cs: '' } }, data.baner);
   let editing = null; // id edytowanego wydarzenia albo '' dla nowego
 
@@ -51,7 +62,7 @@
             <p class="hero-ev__meta">${esc(ev.miejsce.pl)}</p>
             ${data.baner.dopisek.pl ? `<p class="hero-ev__note">${esc(data.baner.dopisek.pl)}</p>` : ''}
           </div>
-          ${ev.plakat ? `<img class="hero-ev__poster" src="assets/img/plakaty/${esc(ev.plakat)}" alt="">` : ''}
+          ${ev.plakat ? `<img class="hero-ev__poster" src="${esc(ev.plakat.includes('/') ? ev.plakat : 'assets/img/plakaty/' + ev.plakat)}" alt="">` : ''}
         </div>
       </div>` : '<p>Brak nadchodzących wydarzeń – baner pokaże tylko link do kalendarium.</p>';
   }
@@ -118,7 +129,7 @@
       f[n].toggleAttribute('aria-invalid', bad);
       if (bad) errs.push(`<li><a href="#${id}">Uzupełnij pole: ${label}</a></li>`);
     });
-    if (f.link.value && !/^https?:\/\//.test(f.link.value)) errs.push('<li><a href="#f-link">Link musi zaczynać się od https://</a></li>');
+    if (f.link.value && !/^(https?:\/\/|[a-z0-9][\w\-./?=&]*$)/i.test(f.link.value.trim())) errs.push('<li><a href="#f-link">Link: adres https://… albo strona z tej witryny (np. wpisy/…html)</a></li>');
     const typ = f.querySelector('input[name="typ"]:checked').value;
     if (typ === 'link' && !/^https?:\/\//.test(f.zlink.value.trim())) errs.push('<li><a href="#f-zlink">Podaj adres formularza (https://…)</a></li>');
     if (typ === 'druzyny' && f.min.value && f.max.value && +f.min.value > +f.max.value) errs.push('<li><a href="#f-min">Najmniejsza liczba osób nie może być większa od największej</a></li>');
