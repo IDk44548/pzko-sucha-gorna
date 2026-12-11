@@ -93,7 +93,13 @@
         opts.status('Sprawdzam…');
         try {
           const r = await post({ akcja: 'login', login, haslo });
-          pendingLogin = login; $('#pub-pw').value = '';
+          $('#pub-pw').value = '';
+          if (r.token) { // logowanie bez kodu z e-maila (np. wersja pokazowa)
+            ss.set('pzko-token', r.token); loggedIn(r.login);
+            opts.status(opts.plik ? 'Zalogowano – możesz publikować.' : 'Zalogowano – możesz edytować.'); ($('.pub__go') || $('.pub__out')).focus();
+            return;
+          }
+          pendingLogin = login;
           $('#pub-kod-info').innerHTML = `Wysłaliśmy kod na <b>${esc(r.email)}</b>. Kod jest ważny 10 minut.`;
           show('kod'); $('#pub-kod').value = ''; $('#pub-kod').focus();
           opts.status('Kod wysłany – sprawdź e-mail.');
