@@ -78,12 +78,20 @@
   let uid = 0;
   const L = () => st.lang.toUpperCase();
   function fld(label, path, o = {}) {
+    if (o.bi) { // zawsze dwa pola: polskie i czeskie obok siebie
+      const one = (lng) => {
+        const id = `f${++uid}`, v = get(st.cur.data, `${path}.${lng}`);
+        const attrs = `id="${id}" data-k="${esc(path)}" data-lng="${lng}" lang="${lng}"${o.list ? ` list="${o.list}"` : ''}${o.req && lng === 'pl' ? ' required' : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}`;
+        const lab = `<label for="${id}">${esc(label)} <span class="ed-lng">${lng.toUpperCase()}</span>${o.req && lng === 'pl' ? ' *' : ''}</label>`;
+        const inp = o.area ? `<textarea ${attrs} rows="${o.rows || 3}">${esc(v || '')}</textarea>` : `<input ${attrs} type="text" value="${esc(v ?? '')}">`;
+        return `<div class="field">${lab}${inp}</div>`;
+      };
+      return `<div class="bi2${o.cls ? ' ' + o.cls : ''}">${one('pl')}${one('cs')}${o.hint ? `<p class="small bi2__hint">${o.hint}</p>` : ''}</div>`;
+    }
     const id = `f${++uid}`;
-    const full = o.bi ? `${path}.${st.lang}` : path;
-    const v = get(st.cur.data, full);
-    const ph = o.bi && st.lang === 'cs' ? (get(st.cur.data, `${path}.pl`) || '') : (o.ph || '');
-    const attrs = `id="${id}" data-k="${esc(path)}"${o.bi ? ' data-bi' : ''}${o.num ? ' data-num' : ''}${ph ? ` placeholder="${esc(ph)}"` : ''}${o.list ? ` list="${o.list}"` : ''}${o.bi && st.lang === 'cs' ? ' lang="cs"' : ''}${o.req ? ' required' : ''}`;
-    const lab = `<label for="${id}">${esc(label)}${o.bi ? ` <span class="ed-lng">${L()}</span>` : ''}${o.req ? ' *' : ''}</label>`;
+    const v = get(st.cur.data, path);
+    const attrs = `id="${id}" data-k="${esc(path)}"${o.num ? ' data-num' : ''}${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.list ? ` list="${o.list}"` : ''}${o.req ? ' required' : ''}`;
+    const lab = `<label for="${id}">${esc(label)}${o.req ? ' *' : ''}</label>`;
     const inp = o.area ? `<textarea ${attrs} rows="${o.rows || 3}">${esc(v || '')}</textarea>`
       : o.select ? `<select ${attrs}>${o.select.map(([val, t]) => `<option value="${esc(val)}"${String(v ?? '') === String(val) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`
         : `<input ${attrs} type="${o.type || 'text'}" value="${esc(v ?? '')}"${o.type === 'number' ? ' inputmode="numeric" min="0"' : ''}>`;
@@ -107,14 +115,14 @@
   const RTE_BTNS = [['bold', '<b>B</b>', 'Pogrubienie'], ['italic', '<i>I</i>', 'Kursywa'], ['h3', 'Nagłówek', 'Nagłówek w tekście'], ['p', 'Zwykły tekst', 'Zwykły akapit'],
     ['insertUnorderedList', '• Lista', 'Lista punktowana'], ['insertOrderedList', '1. Lista', 'Lista numerowana'], ['link', 'Link', 'Wstaw link'], ['unlink', 'Usuń link', 'Usuń link'],
     ['img', 'Zdjęcie', 'Wstaw zdjęcie z komputera'], ['removeFormat', 'Wyczyść', 'Usuń formatowanie']];
-  function rte(label, path) {
-    const id = `f${++uid}`;
-    const v = get(st.cur.data, `${path}.${st.lang}`) || '';
-    const plv = st.lang === 'cs' && !v ? (get(st.cur.data, `${path}.pl`) || '') : '';
-    return `<div class="field rte"><p class="rte__label" id="${id}l">${esc(label)} <span class="ed-lng">${L()}</span></p>
-      <div class="rte__bar" role="toolbar" aria-label="Formatowanie tekstu">${RTE_BTNS.map(([c, t, a]) => `<button type="button" class="rte__b" data-cmd="${c}" title="${a}" aria-label="${a}">${t}</button>`).join('')}</div>
-      <div class="rte__area art" id="${id}" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}l" data-k="${esc(path)}" data-bi data-rte${st.lang === 'cs' ? ' lang="cs"' : ''}>${CMS.sanitize(v)}</div>
-      ${plv ? `<details class="rte__pl"><summary>Pokaż tekst polski (tu jeszcze nie ma czeskiego)</summary><div class="art">${CMS.sanitize(plv)}</div>${btn('Skopiuj polski tekst do tłumaczenia', 'copy-pl', { k: path })}</details>` : ''}</div>`;
+  function rte(label, path) { // tekst polski i czeski obok siebie, każdy z własnym paskiem
+    const one = (lng) => {
+      const id = `f${++uid}`, v = get(st.cur.data, `${path}.${lng}`) || '';
+      return `<div class="field rte"><p class="rte__label" id="${id}l">${esc(label)} <span class="ed-lng">${lng.toUpperCase()}</span></p>
+      <div class="rte__bar" role="toolbar" aria-label="Formatowanie tekstu ${lng.toUpperCase()}">${RTE_BTNS.map(([c, t, a]) => `<button type="button" class="rte__b" data-cmd="${c}" title="${a}" aria-label="${a}">${t}</button>`).join('')}</div>
+      <div class="rte__area art" id="${id}" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}l" data-k="${esc(path)}" data-lng="${lng}" lang="${lng}" data-rte>${CMS.sanitize(v)}</div></div>`;
+    };
+    return `<div class="bi2 bi2--rte">${one('pl')}${one('cs')}</div>`;
   }
 
   /* ---------- sekcje ---------- */
@@ -236,7 +244,7 @@
       <p>${btn('← Wróć do listy', 'back', {}, 'btn btn--ghost btn--sm')}</p>
       <h2 class="h3">${c.nowy ? (isPage ? 'Nowa strona' : 'Nowy wpis') : esc(d.tytul.pl || c.slug)}</h2>
       <div class="ed-box">
-        ${fld(isPage ? 'Tytuł strony' : 'Tytuł wpisu', 'tytul', { bi: true, req: st.lang === 'pl' })}
+        ${fld(isPage ? 'Tytuł strony' : 'Tytuł wpisu', 'tytul', { bi: true, req: true })}
         ${c.nowy ? `<p class="small">Adres zrobi się sam z tytułu: <b id="ed-slug-show">${esc(c.slug || '…')}</b> <button type="button" class="linkbtn" data-act="slug-edit">zmień adres</button></p>
           <div class="field" id="ed-slug-box" hidden><label for="ed-slug">Adres (końcówka linku)</label><input id="ed-slug" value="${esc(c.slug)}" pattern="[a-z0-9][a-z0-9-]*"><p class="small">Tylko małe litery, cyfry i myślniki. Po zapisaniu adresu nie da się zmienić.</p></div>`
         : `<p class="small">Adres: <a href="${esc(href)}" target="_blank" rel="noopener">${esc(href)}</a></p>`}
@@ -366,7 +374,7 @@
       if ((c.kind === 'strona' ? strony.some((x) => x.slug === s) : wpisy.some((x) => x.s === s))) { status('Taki adres już istnieje – wpisz inny.'); $('#ed-slug-box').hidden = false; $('#ed-slug').focus(); return; }
       c.slug = s;
     }
-    if (!d.tytul.pl.trim()) { status('Podaj tytuł po polsku.'); st.lang = 'pl'; $('#ed-pl').checked = true; editDoc('[data-k="tytul"]'); return; }
+    if (!d.tytul.pl.trim()) { status('Podaj tytuł po polsku.'); editDoc('[data-k="tytul"][data-lng="pl"]'); return; }
     const b = ed.querySelector('[data-act="save"]'); b.disabled = true; status('Zapisuję…');
     try {
       if (c.kind === 'strona') {
@@ -463,7 +471,7 @@
       markDirty(); return;
     }
     if (!el.dataset.k) return;
-    const path = el.dataset.k + (el.dataset.bi != null ? `.${st.lang}` : '');
+    const path = el.dataset.k + (el.dataset.lng ? `.${el.dataset.lng}` : el.dataset.bi != null ? `.${st.lang}` : '');
     let v = el.dataset.rte != null ? el.innerHTML : el.dataset.bool != null ? el.checked : el.value;
     if (el.dataset.num != null) v = +v || (el.tagName === 'SELECT' ? 2 : 0);
     if (el.dataset.rte != null && !el.textContent.trim() && !el.querySelector('img')) v = '';

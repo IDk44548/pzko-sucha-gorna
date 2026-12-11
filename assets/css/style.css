@@ -1411,3 +1411,11 @@ html.lb-open { overflow: hidden; }
 .ed-ev { margin-top: 14px; border-color: var(--red); }
 .ed-evbtn { border-color: var(--red); color: var(--red-ink); font-weight: 700; }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--red-ink); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* Panel: pola PL i CS obok siebie */
+.bi2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+.bi2__hint { grid-column: 1 / -1; margin-top: -6px; }
+@media (max-width: 900px) { .bi2 { grid-template-columns: 1fr; } }
+.cs-miss { margin: 4px 0 0; font-size: .8125rem; color: #8a5a00; background: #fff6df; border-radius: 8px; padding: 4px 8px; }
+.cs-miss[hidden] { display: none; }
+.is-cs-miss { border-color: #e0b84c !important; }

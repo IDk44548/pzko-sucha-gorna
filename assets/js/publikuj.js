@@ -20,6 +20,29 @@
   const lock = (on) => { document.body.classList.toggle('adm-locked', on); };
   const listeners = { in: [], out: [] };
 
+  /* ---------- ostrzeżenie „brak wersji czeskiej” przy każdym polu CS ---------- */
+  const val = (el) => (el ? (el.isContentEditable ? el.textContent : el.value || '').trim() : '');
+  function plOf(cs) {
+    if (cs.dataset.lng === 'cs') { const box = cs.closest('.bi2'); return box && box.querySelector('[data-lng="pl"]'); }
+    return cs.id && /-cs$/.test(cs.id) ? document.getElementById(cs.id.replace(/-cs$/, '-pl')) : null;
+  }
+  function checkCs() {
+    document.querySelectorAll('[data-lng="cs"], [id$="-cs"]').forEach((cs) => {
+      if (!/^(INPUT|TEXTAREA)$/.test(cs.tagName) && !cs.isContentEditable) return;
+      const pl = plOf(cs); if (!pl) return;
+      const field = cs.closest('.field') || cs.parentNode;
+      let w = field.querySelector(':scope > .cs-miss');
+      const miss = !!val(pl) && !val(cs);
+      if (miss && !w) { w = document.createElement('p'); w.className = 'cs-miss'; w.textContent = 'Brak wersji czeskiej – na stronie pokaże się tekst polski.'; field.appendChild(w); }
+      if (w) w.hidden = !miss;
+      cs.classList.toggle('is-cs-miss', miss);
+    });
+  }
+  let csT = 0;
+  const csLater = () => { cancelAnimationFrame(csT); csT = requestAnimationFrame(checkCs); };
+  document.addEventListener('input', csLater);
+  document.addEventListener('DOMContentLoaded', () => { checkCs(); new MutationObserver(csLater).observe(document.body, { childList: true, subtree: true }); });
+
   window.PZKOPublish = {
     /* wywołanie zaplecza z bieżącą sesją, np. api('zapisz', { plik: 'strona', dane }) */
     async api(akcja, body = {}) {

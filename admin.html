@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612111544">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612111549">
 </head>
 <body class="admin">
   <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -46,14 +46,8 @@
         <ol class="steps">
           <li><b>Zaloguj się</b> loginem i hasłem, potem wpisz kod z e-maila.</li>
           <li><b>Zmień</b> wydarzenia albo baner poniżej. Zmiany zapisują się w tej przeglądarce jako szkic.</li>
-          <li><b>Kliknij „Opublikuj na stronie”</b> – zmiany od razu zobaczą wszyscy.</li>
+          <li><b>„Zapisz i opublikuj”</b> przy wydarzeniu od razu wrzuca je na stronę. Zmiany banera publikujesz przyciskiem „Opublikuj na stronie”.</li>
         </ol>
-        <p class="small" data-lock>Nowy plakat: wgraj obrazek do folderu <code>assets/img/plakaty/</code> i wpisz jego nazwę w polu „Plakat”.</p>
-        <div class="adm__file">
-          <label class="btn btn--ghost" for="adm-import">Wczytaj plik wydarzenia.js</label>
-          <input type="file" id="adm-import" accept=".js,.json,text/javascript,application/json" class="sr">
-          <button type="button" class="btn btn--ghost" id="adm-reset">Odrzuć szkic</button>
-        </div>
         <p class="adm__status" id="adm-status" role="status" aria-live="polite"></p>
       </aside>
 
@@ -106,7 +100,8 @@
           </div>
           <datalist id="miejsca"><option value="Dom PZKO"><option value="Dom Robotniczy"><option value="Dom PZKO + DR (Dom Robotniczy)"></datalist>
           <div class="field"><label for="f-link">Link do szczegółów (wpis na tej stronie albo np. Facebook)</label><input id="f-link" name="link" placeholder="https://"></div>
-          <div class="field"><label for="f-plakat">Plakat (nazwa pliku w assets/img/plakaty/)</label><input id="f-plakat" name="plakat" list="plakaty"><datalist id="plakaty"></datalist></div>
+          <div class="field"><label for="f-plakat">Plakat</label><input id="f-plakat" name="plakat" list="plakaty"><datalist id="plakaty"></datalist>
+            <p><label class="btn btn--ghost btn--sm" for="f-plakat-up">Wgraj plakat z komputera</label><input type="file" id="f-plakat-up" accept="image/*" class="sr"></p></div>
 
           <fieldset class="adm__zapisy">
             <legend>Zapisy na imprezę</legend>
@@ -156,7 +151,7 @@
             </div>
           </fieldset>
           <div class="form__actions">
-            <button type="submit" class="btn btn--cta">Zapisz wydarzenie</button>
+            <button type="submit" class="btn btn--cta">Zapisz i opublikuj</button>
             <button type="button" class="btn btn--ghost" id="ev-cancel">Anuluj</button>
           </div>
         </form>
@@ -165,8 +160,8 @@
   </main>
 
   <script>(function(){var t=Date.now();document.write('<script src="dane/sale.js?t='+t+'"><\/script><script src="dane/wydarzenia.js?t='+t+'"><\/script><script src="dane/wpisy.js?t='+t+'"><\/script>');})();</script>
-  <script src="assets/js/content.js?v=202612111544"></script>
-  <script src="assets/js/publikuj.js?v=202612111544"></script>
-  <script src="assets/js/admin.js?v=202612111544"></script>
+  <script src="assets/js/content.js?v=202612111549"></script>
+  <script src="assets/js/publikuj.js?v=202612111549"></script>
+  <script src="assets/js/admin.js?v=202612111549"></script>
 </body>
 </html>

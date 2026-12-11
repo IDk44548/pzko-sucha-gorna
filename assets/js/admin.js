@@ -129,6 +129,19 @@
     (f.data.value ? f.godzina : f.data).focus();
   });
 
+  // wgrywanie plakatu prosto z formularza (zmniejszamy do 1600 px)
+  $('#f-plakat-up') && $('#f-plakat-up').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    status('Wgrywam plakat…');
+    try {
+      const bmp = await createImageBitmap(file), sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      const r = await window.PZKOPublish.api('wgraj', { nazwa: file.name, dane: c.toDataURL('image/jpeg', 0.86) });
+      $('#ev-form').plakat.value = r.url; status('Wgrano plakat.');
+    } catch (err) { status('Nie wgrano plakatu: ' + err.message); }
+  });
+
   function openForm(id) {
     fillWpisy();
     editing = id;
@@ -177,7 +190,7 @@
       id: editing || `${slug(f.tytul_pl.value)}-${f.data.value.slice(0, 4)}`,
       data: f.data.value, godzina: godz,
       tytul: { pl: f.tytul_pl.value.trim(), cs: f.tytul_cs.value.trim() || f.tytul_pl.value.trim() },
-      miejsce: { pl: f.miejsce_pl.value.trim(), cs: f.miejsce_cs.value.trim() || f.miejsce_pl.value.trim() },
+      miejsce: { pl: f.miejsce_pl.value.trim(), cs: f.miejsce_cs.value.trim() },
       link: f.link.value.trim(), plakat: f.plakat.value.trim(), miejscowki: typ === 'miejscowki' ? f.miejscowki.value : '',
     };
     if (typ === 'miejscowki' && f.miejscowki.value.startsWith('szablon:')) {
@@ -197,9 +210,19 @@
     const i = data.wydarzenia.findIndex((x) => x.id === editing);
     if (i >= 0) data.wydarzenia[i] = item; else data.wydarzenia.push(item);
     $('#ev-form-wrap').hidden = true;
-    save(`Zapisano „${item.tytul.pl}”. Szkic jest w tej przeglądarce – pobierz plik, aby opublikować.`);
+    save(`Zapisano „${item.tytul.pl}”.`);
     const b = document.querySelector(`[data-edit="${CSS.escape(item.id)}"]`); if (b) b.focus();
+    publishNow(`Opublikowano „${item.tytul.pl}” – jest już na stronie.`);
   });
+  // zapis wydarzenia od razu publikuje cały plik (z tłumaczeniem na czeski)
+  async function publishNow(msg) {
+    if (!window.PZKOPublish || document.body.classList.contains('adm-locked')) { status('Zaloguj się, żeby opublikować.'); return; }
+    status('Publikuję…');
+    try {
+      const r = await window.PZKOPublish.api('zapisz', { plik: 'wydarzenia', dane: { baner: data.baner, wydarzenia: sorted() } });
+      original = clone(data); store.del(); renderAll(); status(msg + (r.kopia ? ` Poprzednia wersja: dane/${r.kopia}` : ''));
+    } catch (err) { status('Zapisano tylko w tej przeglądarce – nie opublikowano: ' + err.message); }
+  }
   function showOpts() {
     const sel = document.querySelector('#ev-form input[name="typ"]:checked');
     const typ = sel ? sel.value : '';
@@ -221,6 +244,7 @@
       data.wydarzenia = data.wydarzenia.filter((x) => x !== ev);
       if (data.baner.przypiete === ev.id) data.baner.przypiete = '';
       save(`Usunięto „${ev.tytul.pl}”.`); $('#ev-add').focus();
+      publishNow(`Usunięto „${ev.tytul.pl}” ze strony.`);
     }
   });
 
@@ -247,7 +271,7 @@ window.WYDARZENIA = ${JSON.stringify({ baner: data.baner, wydarzenia: sorted() }
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     status('Pobrano wydarzenia.js. Wgraj go na serwer do folderu dane/ (zastąp stary plik).');
   });
-  $('#adm-import').addEventListener('change', async (e) => {
+  $('#adm-import') && $('#adm-import').addEventListener('change', async (e) => {
     const file = e.target.files[0]; if (!file) return;
     try {
       const txt = await file.text();
@@ -258,7 +282,7 @@ window.WYDARZENIA = ${JSON.stringify({ baner: data.baner, wydarzenia: sorted() }
     } catch (err) { status(`Nie udało się wczytać pliku: ${err.message}`); }
     e.target.value = '';
   });
-  $('#adm-reset').addEventListener('click', () => {
+  $('#adm-reset') && $('#adm-reset').addEventListener('click', () => {
     if (!confirm('Odrzucić szkic i wrócić do wersji z serwera?')) return;
     store.del(); data = clone(original); save('Przywrócono wersję z serwera.'); store.del();
   });
