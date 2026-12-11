@@ -63,8 +63,8 @@ window.STRONA = {
    },
    "poziom": 2,
    "html": {
-    "pl": "\u003cp\u003eDziecięcy zespół folklorystyczny dla dzieci w wieku 5–14 lat: tańce ludowe, tańce rozrywkowe, gry i zabawy ruchowe. Prowadzą Beata Vaněk i Karolina Żyła. Próby w piątki – nowe dzieci mile widziane!\u003c/p\u003e",
-    "cs": "\u003cp\u003eDětský folklorní soubor pro děti ve věku 5–14 let: lidové tance, zábavné tance, pohybové hry. Vedou Beata Vaněk a Karolina Żyła. Zkoušky v pátek – nové děti vítány!\u003c/p\u003e"
+    "pl": "\u003cp\u003eDziecięcy zespół folklorystyczny dla dzieci w wieku 5–14 lat: tańce ludowe, tańce rozrywkowe, gry i zabawy ruchowe. Prowadzą Kamila Wróbel i Beata Pawera. Próby w piątki – nowe dzieci mile widziane!\u003c/p\u003e",
+    "cs": "\u003cp\u003eDětský folklorní soubor pro děti ve věku 5–14 let: lidové tance, zábavné tance, pohybové hry. Vedou Kamila Wróbel a Beata Pawera. Zkoušky v pátek – nové děti vítány!\u003c/p\u003e"
    }
   },
   {
