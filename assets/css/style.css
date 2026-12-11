@@ -1409,3 +1409,4 @@ html.lb-open { overflow: hidden; }
   .admtabs__s { display: none; }
 }
 .ed-ev { margin-top: 14px; border-color: var(--red); }
+.ed-evbtn { border-color: var(--red); color: var(--red-ink); font-weight: 700; }

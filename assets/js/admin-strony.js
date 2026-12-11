@@ -250,11 +250,11 @@
       ${addSectionBar()}
       <div class="ed-save">
         ${btn('Zapisz i opublikuj', 'save', {}, 'btn btn--cta')}
+        ${isPage ? '' : btn('📅 Zrób z tego wydarzenie', 'ev-form', {}, 'btn btn--ghost ed-evbtn')}
         ${c.nowy ? '' : `<a class="btn btn--ghost" href="${esc(href)}" target="_blank" rel="noopener">Zobacz na stronie</a>`}
       </div>
       <div class="ed-more">
         ${isPage && !c.nowy ? `<span class="ed-inline"><label for="ed-menu-g">Dodaj tę stronę do menu:</label><select id="ed-menu-g" class="ed-sel">${menu.map((g, i) => `<option value="${i}">${esc(g.label.pl)}</option>`).join('')}</select>${btn('Dodaj do menu', 'add-to-menu')}</span>` : ''}
-        ${!isPage && !c.nowy ? btn('📅 Zrób wydarzenie z tego wpisu', 'ev-form') : ''}
         ${c.nowy ? '' : btn(isPage ? 'Usuń stronę' : 'Usuń wpis', 'delete', {}, 'btn btn--ghost ed-danger')}
       </div>
       <div id="ed-ev"></div>`;
@@ -544,7 +544,10 @@
         } catch (err) { status('Nie usunięto: ' + err.message); }
         break;
       }
-      case 'ev-form': evForm(); break;
+      case 'ev-form': {
+        if (st.cur.nowy || st.dirty) { status('Najpierw zapisuję wpis…'); await save(); if (st.cur.nowy || st.dirty) return; }
+        evForm(); $('#ed-ev').scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
+      }
       case 'ev-cancel': $('#ed-ev').innerHTML = ''; break;
       case 'ev-save': await evSave(); break;
       case 'add-to-menu': {
