@@ -285,7 +285,8 @@
   function renderSocial() {
     const t = T(); const c = window.CONFIG;
     const items = [['fb', 'Facebook', t.fbPzko, c.facebookPzko], ['ig', 'Instagram', t.igPzko, c.instagram],
-      ['fb', 'Facebook', t.fbKm, c.facebookKlubMlodych], ['ig', 'Instagram', t.igKm, c.instagramKlubMlodych]];
+      ['fb', 'Facebook', t.fbKm, c.facebookKlubMlodych], ['ig', 'Instagram', t.igKm, c.instagramKlubMlodych],
+      ['fb', 'Facebook', t.fbZes, c.facebookZespolik], ['ig', 'Instagram', t.igZes, c.instagramZespolik]];
     const li = (cls) => items.map(([k, net, name, href]) => `<li><a class="${cls} ${cls}--${k}" href="${esc(href)}"><span class="soc__ic">${ICON[k]}</span><span class="soc__txt"><span class="soc__net">${net}</span> <span class="soc__name">${esc(name)}</span></span></a></li>`).join('');
     if (has('#social-side')) $('#social-side').innerHTML = items.map(([k, net, name, href]) => `<li><a class="side side--${k}" href="${esc(href)}"><span class="soc__ic">${ICON[k]}</span><span class="side__tip">${net} – ${esc(name)}</span></a></li>`).join('');
     if (has('#social-foot')) $('#social-foot').innerHTML = li('soc');
