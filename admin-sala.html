@@ -13,24 +13,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612111519">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612111525">
 </head>
 <body class="admin">
   <a class="skip" href="#tresc">Przejdź do treści</a>
   <header class="masthead">
     <div class="ribbon" aria-hidden="true"></div>
     <div class="wrap masthead__bar">
-      <a class="brand" href="admin.html">
+      <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/img/logo-pzko.png" width="341" height="200" alt="">
-        <span class="brand__txt"><span class="brand__mk">Panel</span><span class="brand__place">Projektant sali</span></span>
-        <span class="sr">– wróć do panelu wydarzeń</span>
+        <span class="brand__txt"><span class="brand__mk">Panel</span><span class="brand__place">MK PZKO Sucha Górna</span></span>
+        <span class="sr">– wróć na stronę główną</span>
       </a>
       <div class="masthead__tools">
-        <a class="btn btn--ghost" href="admin.html">← Wydarzenia i baner</a>
-        <a class="btn btn--ghost" href="admin-strony.html">Strony i wpisy</a>
         <button type="button" class="btn btn--cta" id="sd-download" data-lock>Pobierz plik sale.js</button>
       </div>
     </div>
+    <nav class="wrap admtabs" aria-label="Części panelu">
+        <a class="admtabs__a" href="admin.html"><span class="admtabs__t">Wydarzenia i baner</span><span class="admtabs__s">Imprezy, kalendarz, baner</span></a>
+        <a class="admtabs__a" href="admin-strony.html"><span class="admtabs__t">Strony, menu i wpisy</span><span class="admtabs__s">Treść strony, kluby, aktualności</span></a>
+        <a class="admtabs__a" href="admin-sala.html" aria-current="page"><span class="admtabs__t">Projektant sali</span><span class="admtabs__s">Plany sal na miejscówki</span></a>
+    </nav>
   </header>
 
   <main id="tresc" tabindex="-1">
@@ -122,7 +125,7 @@
   </main>
 
   <script>(function(){var t=Date.now();document.write('<script src="dane/sale.js?t='+t+'"><\/script><script src="dane/wydarzenia.js?t='+t+'"><\/script>');})();</script>
-  <script src="assets/js/publikuj.js?v=202612111519"></script>
-  <script src="assets/js/sala.js?v=202612111519"></script>
+  <script src="assets/js/publikuj.js?v=202612111525"></script>
+  <script src="assets/js/sala.js?v=202612111525"></script>
 </body>
 </html>
