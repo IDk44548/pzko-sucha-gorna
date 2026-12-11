@@ -137,7 +137,9 @@ window.WPISY = [
    "pl": "Lubisz tańczyć, bawić się i poznawać nowych przyjaciół? Dołącz do naszego Zespoliku!",
    "cs": ""
   },
-  "kat": [],
+  "kat": [
+   "zespolik"
+  ],
   "akt": true
  },
  {

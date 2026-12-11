@@ -132,6 +132,30 @@ window.MENU = [
   ]
  },
  {
+  "key": "zespolik",
+  "label": {
+   "pl": "Zespolik",
+   "cs": "Zespolik"
+  },
+  "items": [
+   {
+    "pl": "O Zespoliku",
+    "cs": "O Zespoliku",
+    "href": "zespolik.html"
+   },
+   {
+    "pl": "Instagram – Zespolik",
+    "cs": "Instagram – Zespolik",
+    "href": "https://www.instagram.com/zespolik_ze_suchej/"
+   },
+   {
+    "pl": "Facebook – Zespolik",
+    "cs": "Facebook – Zespolik",
+    "href": "https://www.facebook.com/Zespolik.ze.Suchej/"
+   }
+  ]
+ },
+ {
   "key": "klubch",
   "label": {
    "pl": "Klub Chłopa",

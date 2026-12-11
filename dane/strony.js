@@ -235,6 +235,15 @@ window.STRONY = [
   "lista": "zarzad"
  },
  {
+  "slug": "zespolik",
+  "plik": "zespolik.html",
+  "tytul": {
+   "pl": "Zespolik ze Suchej",
+   "cs": "Zespolik ze Suchej"
+  },
+  "lista": "zespolik"
+ },
+ {
   "slug": "zespoly",
   "plik": "zespoly.html",
   "tytul": {

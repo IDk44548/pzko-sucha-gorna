@@ -7,7 +7,9 @@ window.WPIS = {
   "cs": ""
  },
  "data": "2026-09-08",
- "kat": [],
+ "kat": [
+  "zespolik"
+ ],
  "akt": true,
  "obraz": "",
  "sekcje": [
