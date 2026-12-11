@@ -1410,3 +1410,4 @@ html.lb-open { overflow: hidden; }
 }
 .ed-ev { margin-top: 14px; border-color: var(--red); }
 .ed-evbtn { border-color: var(--red); color: var(--red-ink); font-weight: 700; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--red-ink); text-decoration: underline; font: inherit; cursor: pointer; }

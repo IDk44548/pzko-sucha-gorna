@@ -237,7 +237,8 @@
       <h2 class="h3">${c.nowy ? (isPage ? 'Nowa strona' : 'Nowy wpis') : esc(d.tytul.pl || c.slug)}</h2>
       <div class="ed-box">
         ${fld(isPage ? 'Tytuł strony' : 'Tytuł wpisu', 'tytul', { bi: true, req: st.lang === 'pl' })}
-        ${c.nowy ? `<div class="field"><label for="ed-slug">Adres (końcówka linku)</label><input id="ed-slug" value="${esc(c.slug)}" pattern="[a-z0-9][a-z0-9-]*"><p class="small">Tylko małe litery, cyfry i myślniki. Po zapisaniu adresu nie da się zmienić.</p></div>`
+        ${c.nowy ? `<p class="small">Adres zrobi się sam z tytułu: <b id="ed-slug-show">${esc(c.slug || '…')}</b> <button type="button" class="linkbtn" data-act="slug-edit">zmień adres</button></p>
+          <div class="field" id="ed-slug-box" hidden><label for="ed-slug">Adres (końcówka linku)</label><input id="ed-slug" value="${esc(c.slug)}" pattern="[a-z0-9][a-z0-9-]*"><p class="small">Tylko małe litery, cyfry i myślniki. Po zapisaniu adresu nie da się zmienić.</p></div>`
         : `<p class="small">Adres: <a href="${esc(href)}" target="_blank" rel="noopener">${esc(href)}</a></p>`}
         ${isPage ? fld('Podtytuł na banerze (opcjonalnie)', 'lead', { bi: true })
         : `<div class="form__row">${fld('Data wpisu', 'data', { type: 'date' })}<div class="field">${chk('<b>Pokaż w Aktualnościach</b> i na stronie głównej', 'akt')}</div></div>
@@ -361,8 +362,8 @@
     const c = st.cur, d = c.data;
     if (c.nowy) {
       const s = c.slug || '';
-      if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(s)) { status('Adres: małe litery, cyfry i myślniki (bez polskich znaków).'); $('#ed-slug').focus(); return; }
-      if ((c.kind === 'strona' ? strony.some((x) => x.slug === s) : wpisy.some((x) => x.s === s))) { status('Taki adres już istnieje – wpisz inny.'); $('#ed-slug').focus(); return; }
+      if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(s)) { status('Adres: małe litery, cyfry i myślniki (bez polskich znaków).'); $('#ed-slug-box').hidden = false; $('#ed-slug').focus(); return; }
+      if ((c.kind === 'strona' ? strony.some((x) => x.slug === s) : wpisy.some((x) => x.s === s))) { status('Taki adres już istnieje – wpisz inny.'); $('#ed-slug-box').hidden = false; $('#ed-slug').focus(); return; }
       c.slug = s;
     }
     if (!d.tytul.pl.trim()) { status('Podaj tytuł po polsku.'); st.lang = 'pl'; $('#ed-pl').checked = true; editDoc('[data-k="tytul"]'); return; }
@@ -467,7 +468,7 @@
     if (el.dataset.num != null) v = +v || (el.tagName === 'SELECT' ? 2 : 0);
     if (el.dataset.rte != null && !el.textContent.trim() && !el.querySelector('img')) v = '';
     set(st.cur.data, path, v); markDirty();
-    if (path === 'tytul.pl' && st.cur.nowy && !st.slugTouched) { st.cur.slug = slugify(v); if ($('#ed-slug')) $('#ed-slug').value = st.cur.slug; }
+    if (path === 'tytul.pl' && st.cur.nowy && !st.slugTouched) { st.cur.slug = slugify(v); if ($('#ed-slug')) $('#ed-slug').value = st.cur.slug; if ($('#ed-slug-show')) $('#ed-slug-show').textContent = st.cur.slug || '…'; }
     if (el.tagName === 'SELECT' && el.dataset.k.endsWith('.poziom')) editDoc();
   });
   // wklejanie do edytora: tylko bezpieczny tekst i formatowanie
@@ -548,6 +549,7 @@
         if (st.cur.nowy || st.dirty) { status('Najpierw zapisuję wpis…'); await save(); if (st.cur.nowy || st.dirty) return; }
         evForm(); $('#ed-ev').scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
       }
+      case 'slug-edit': $('#ed-slug-box').hidden = false; b.hidden = true; $('#ed-slug').focus(); break;
       case 'ev-cancel': $('#ed-ev').innerHTML = ''; break;
       case 'ev-save': await evSave(); break;
       case 'add-to-menu': {
