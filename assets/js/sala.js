@@ -183,7 +183,7 @@
     if (!confirm('Odrzucić szkic i wrócić do wersji z serwera?')) return;
     store.del(); data = clone(original); if (!data.szablony.length) data.szablony.push(blank('Nowa sala')); cur = 0; render(); status('Przywrócono wersję z serwera.');
   });
-  $('#sd-download').addEventListener('click', () => {
+  $('#sd-download') && $('#sd-download').addEventListener('click', () => {
     const txt = `/* Szablony sal do rezerwacji miejscówek.
    Najwygodniej edytować w projektancie admin-sala.html („Pobierz plik sale.js”),
    potem wgrać na serwer do folderu dane/ w miejsce starego.
@@ -208,8 +208,10 @@ window.SALE = ${JSON.stringify(data)};
 
   if (window.PZKOPublish) window.PZKOPublish.init({
     plik: 'sale', anchor: document.querySelector('.sd__side'), status,
+    goLabel: 'Zapisz szablony sal',
+    hint: 'Zaloguj się, żeby rysować. Zapisane szablony wybierasz potem przy imprezie w zakładce „Wydarzenia i baner”.',
     getData: () => data,
-    onDone: (k) => { original = clone(data); store.del(); status('Opublikowano – szablony są już na stronie.' + (k ? ` Poprzednia wersja: dane/${k}` : '')); },
+    onDone: (k) => { original = clone(data); store.del(); status('Zapisano szablony. Wybierzesz je przy imprezie w zakładce „Wydarzenia i baner” (Zapisy → Miejscówki).' + (k ? ` Poprzednia wersja: dane/${k}` : '')); },
   });
   render();
   if (store.get()) status('Wczytano niezapisany szkic z tej przeglądarki.');

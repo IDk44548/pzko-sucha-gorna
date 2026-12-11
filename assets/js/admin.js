@@ -191,7 +191,7 @@
    a potem wgrać go na serwer w miejsce starego (folder dane/). */
 window.WYDARZENIA = ${JSON.stringify({ baner: data.baner, wydarzenia: sorted() }, null, 2)};
 `;
-  $('#adm-download').addEventListener('click', () => {
+  $('#adm-download') && $('#adm-download').addEventListener('click', () => {
     const blob = new Blob([fileText()], { type: 'text/javascript;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'wydarzenia.js';
@@ -214,7 +214,7 @@ window.WYDARZENIA = ${JSON.stringify({ baner: data.baner, wydarzenia: sorted() }
     if (!confirm('Odrzucić szkic i wrócić do wersji z serwera?')) return;
     store.del(); data = clone(original); save('Przywrócono wersję z serwera.'); store.del();
   });
-  $('#adm-preview').addEventListener('click', () => { store.set(data); });
+  $('#adm-preview') && $('#adm-preview').addEventListener('click', () => { store.set(data); });
 
   function renderAll() { renderBanner(); renderList(); }
   if (window.PZKOPublish) window.PZKOPublish.init({

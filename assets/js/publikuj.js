@@ -62,7 +62,7 @@
         </form>
         <div class="pub__step" data-step="in" hidden>
           <p class="pub__info">Zalogowano jako <b class="pub__who"></b>.</p>
-          <div class="pub__row">${opts.plik ? '<button class="btn btn--cta pub__go" type="button">Opublikuj na stronie</button>' : ''}<button class="btn btn--ghost pub__out" type="button">Wyloguj</button></div>
+          <div class="pub__row">${opts.plik ? `<button class="btn btn--cta pub__go" type="button">${esc(opts.goLabel || 'Opublikuj na stronie')}</button>` : ''}<button class="btn btn--ghost pub__out" type="button">Wyloguj</button></div>
           <details class="pub__add"><summary>Dodaj administratora</summary>
             <form class="pub__addform" novalidate>
               <div class="field"><label for="na-login">Login</label><input id="na-login" autocomplete="off" required></div>
@@ -72,7 +72,7 @@
             </form>
           </details>
         </div>
-        <p class="small pub__hint">Zaloguj się, żeby edytować. Po opublikowaniu zmiany są od razu widoczne dla wszystkich, a poprzednia wersja zostaje w kopii zapasowej.</p>`;
+        <p class="small pub__hint">${esc(opts.hint || 'Zaloguj się, żeby edytować. Po opublikowaniu zmiany są od razu widoczne dla wszystkich, a poprzednia wersja zostaje w kopii zapasowej.')}</p>`;
       opts.anchor.prepend(box);
       const $ = (s) => box.querySelector(s);
       let pendingLogin = '';
@@ -96,7 +96,7 @@
           $('#pub-pw').value = '';
           if (r.token) { // logowanie bez kodu z e-maila (np. wersja pokazowa)
             ss.set('pzko-token', r.token); loggedIn(r.login);
-            opts.status(opts.plik ? 'Zalogowano – możesz publikować.' : 'Zalogowano – możesz edytować.'); ($('.pub__go') || $('.pub__out')).focus();
+            opts.status(opts.plik && !opts.goLabel ? 'Zalogowano – możesz publikować.' : 'Zalogowano – możesz edytować.'); ($('.pub__go') || $('.pub__out')).focus();
             return;
           }
           pendingLogin = login;
@@ -110,7 +110,7 @@
         try {
           const r = await post({ akcja: 'kod', login: pendingLogin, kod: $('#pub-kod').value });
           ss.set('pzko-token', r.token); loggedIn(r.login);
-          opts.status(opts.plik ? 'Zalogowano – możesz publikować.' : 'Zalogowano – możesz edytować.'); ($('.pub__go') || $('.pub__out')).focus();
+          opts.status(opts.plik && !opts.goLabel ? 'Zalogowano – możesz publikować.' : 'Zalogowano – możesz edytować.'); ($('.pub__go') || $('.pub__out')).focus();
         } catch (err) {
           opts.status(err.message);
           if (/wygasł|Za dużo/.test(err.message)) { show('login'); $('#pub-login').focus(); } else { $('#pub-kod').select(); }
@@ -122,13 +122,13 @@
         ss.del('pzko-token'); show('login'); lock(true); opts.status('Wylogowano.');
       });
       if (opts.plik) $('.pub__go').addEventListener('click', async (e) => {
-        const b = e.currentTarget; b.disabled = true; opts.status('Publikuję…');
+        const b = e.currentTarget; b.disabled = true; opts.status(opts.goLabel ? 'Zapisuję…' : 'Publikuję…');
         try {
           const r = await post({ akcja: 'zapisz', token: ss.get('pzko-token'), plik: opts.plik, dane: opts.getData() });
           opts.onDone(r.kopia || '');
         } catch (err) {
           if (err.status === 401) { ss.del('pzko-token'); show('login'); lock(true); }
-          opts.status('Nie opublikowano: ' + err.message);
+          opts.status((opts.goLabel ? 'Nie zapisano: ' : 'Nie opublikowano: ') + err.message);
         } finally { b.disabled = false; }
       });
       $('.pub__addform').addEventListener('submit', async (e) => {
